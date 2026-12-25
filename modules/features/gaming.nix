@@ -3,8 +3,11 @@
   flake.nixosModules.gaming =
     { pkgs, lib, ... }:
     {
+      imports = [ inputs.curseforge.nixosModules.default ];
+
       hardware.steam-hardware.enable = true;
       programs = {
+        curseforge.enable = true;
         steam = {
           enable = true;
           protontricks.enable = true;
